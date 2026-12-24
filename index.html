@@ -264,6 +264,15 @@
     .roles .r2{opacity:.92}
     .carousel .c-btn{width:32px;height:32px}
   }
+  .talks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:4px 0 14px}
+  .talks figure{margin:0}
+  .talks img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .talks figcaption{font-family:'Inter',sans-serif;font-size:.82rem;color:var(--muted);line-height:1.45;margin-top:8px}
+  .talks figcaption b{color:var(--ink);display:block}
+  @media (max-width:600px){
+    .talks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}
+    .talks figure{flex:0 0 82%;scroll-snap-align:start}
+  }
 </style>
 </head>
 <body>
@@ -387,6 +396,12 @@
       <li><em>The Long Shadow</em> &mdash; Dutch Economists Day (NED), Leiden University (The Hague), Oct 2025.</li>
       <li><em>The Long Shadow</em> &mdash; Frontiers of Causal Inference &amp; Machine Learning (CIML), IMT Lucca, Jul 2025.</li>
     </ul>
+    <p class="subhead">Talks and Conferences</p>
+    <div class="talks">
+      <figure><img src="talk_twid_tokyo_2026-12.jpg" width="1600" height="1200" loading="lazy" alt="Ade Febriady presenting beside the title slide of Poverty amid Progress" style="object-position:50% 38%"><figcaption><b>University of Tokyo</b><em>Poverty amid Progress</em>, TWID, Dec 2026</figcaption></figure>
+      <figure><img src="talk_aedc_hongkong_2026-06.jpg" width="1400" height="788" loading="lazy" alt="Ade Febriady presenting The Long Shadow at a lectern"><figcaption><b>HKUST, Hong Kong</b><em>The Long Shadow</em>, AEDC, Jun 2026</figcaption></figure>
+      <figure><img src="ciml_lucca_2025-07_wooldridge.jpg" width="1152" height="648" loading="lazy" alt="Ade Febriady and Jeffrey Wooldridge in the cloister at IMT Lucca"><figcaption><b>With Jeffrey Wooldridge, IMT Lucca</b>CIML conference, Jul 2025</figcaption></figure>
+    </div>
   </section>
 
   <section id="data">
