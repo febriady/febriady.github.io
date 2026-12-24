@@ -135,8 +135,10 @@
   /* ---------- NAV ---------- */
   nav.bar{position:sticky;top:0;z-index:20;background:rgba(248,249,251,.92);
     backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav.bar .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:0;padding-bottom:0}
-  nav.bar a{color:var(--muted);font-size:.86rem;font-weight:500;padding:14px 12px;
+  nav.bar .wrap{display:flex;gap:6px;padding-top:0;padding-bottom:0;
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.bar .wrap::-webkit-scrollbar{display:none}
+  nav.bar a{color:var(--muted);font-size:.86rem;font-weight:500;padding:14px 12px;white-space:nowrap;flex:0 0 auto;
     border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease}
   nav.bar a:hover{color:var(--accent);border-color:var(--gold);text-decoration:none}
 
@@ -181,6 +183,11 @@
   figure.keyfig a{display:block;cursor:zoom-in}
   figure.keyfig figcaption{font-family:'Inter',sans-serif;font-size:.82rem;color:var(--muted);
     line-height:1.55;margin-top:10px}
+  figure.keyfig .fignote{display:none;margin-top:8px;font-size:.76rem}
+  @media (max-width:700px){
+    figure.keyfig .fignote{display:block}
+    figure.keyfig picture img{max-width:400px;margin:0 auto}
+  }
   .carousel{position:relative}
   .carousel .c-btn{position:absolute;top:40%;width:36px;height:36px;border-radius:50%;
     border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);
@@ -216,6 +223,8 @@
   a.linkcard:hover .lc-title svg{stroke:var(--gold);transform:translate(2px,-2px)}
   a.linkcard .lc-desc{color:var(--muted);font-size:.95rem;margin-top:7px;line-height:1.58}
 
+  a.linkcard .lc-auth{display:block;color:var(--ink-soft);font-size:.88rem;margin-top:8px;line-height:1.5}
+
   /* ---------- CV CALLOUT ---------- */
   .cv-callout{display:flex;justify-content:space-between;align-items:center;gap:18px;
     background:linear-gradient(120deg,#fff,#f0f4f8);border:1px solid var(--gold-soft);
@@ -247,9 +256,7 @@
     .roles{font-size:.98rem}
     p.lead{font-size:1.05rem}
     .cv-callout{justify-content:center;text-align:center}
-    nav.bar .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-    nav.bar .wrap::-webkit-scrollbar{display:none}
-    nav.bar a{padding:12px 10px;white-space:nowrap;flex:0 0 auto}
+    nav.bar a{padding:12px 10px}
     header.hero{background:
       linear-gradient(180deg, rgba(10,28,46,.06) 0, rgba(10,28,46,.10) 124px, rgba(10,28,46,.76) 166px, rgba(10,28,46,.74) 100%),
       url('hero_family_phone.jpg') center top / cover no-repeat,
@@ -314,18 +321,19 @@
       <h3>Poverty amid Progress: The Hidden Cost of a Cold Shock in Mongolia</h3>
       <p class="meta">with Lydia Kim &middot; Background paper, World Bank 2026 Mongolia Poverty Assessment &middot; December 2026 draft</p>
       <p class="jmp-summary">Mongolia&rsquo;s 2023/24 extreme winter, a <em>dzud</em>, killed one in seven of the country&rsquo;s livestock, yet poverty kept falling. Using the first nationally representative household panel to span a major <em>dzud</em>, we find that without the shock, poverty in severely affected districts would have fallen about 10 percentage points further, and consumption there was about 10 percent lower than it would otherwise have been. The loss was large among herders, but it was not limited to them: non-herders lost through food, with caloric intake about 12 percent lower.</p>
+      <figure class="keyfig">
+        <a href="coldshock_fig.png" target="_blank" rel="noopener" title="Open full size">
+          <picture>
+            <source media="(max-width:700px)" srcset="coldshock_fig_phone.png" width="900" height="2595">
+            <img src="coldshock_fig.png" width="1995" height="1050" alt="Three-panel chart of poverty rates in 2022 and 2024 in severely and less affected districts, with the estimated path of the severely affected districts without the dzud. For all households, poverty falls from 23 to 18 percent in severely affected districts and from 35 to 19 percent elsewhere, an estimated effect of 9.9 percentage points with controls. For herders, poverty rises from 20 to 24 percent in severely affected districts while it falls from 45 to 29 percent elsewhere, an estimate of 17.4 points. For non-herders, it falls from 25 to 14 percent and from 28 to 11 percent, an estimate of 6.8 points. The herder and non-herder estimates do not differ significantly." loading="lazy">
+          </picture>
+        </a>
+        <figcaption><b>The result in one picture:</b> poverty fell less in severely affected districts than elsewhere. Among herders there, it rose.
+          <span class="fignote">Same households, 2022 and 2024, outside the capital. The large number is the estimated effect with controls, in percentage points. It is statistically significant at the 5 percent level for herders and at the 10 percent level for all households and for non-herders. The herder and non-herder effects do not differ significantly. Source: Febriady and Kim (2026), HSES 2022&ndash;2024 household panel, National Statistics Office of Mongolia.</span></figcaption>
+      </figure>
       <details>
         <summary>Full abstract</summary>
         <p>Mongolia&rsquo;s 2023/24 <em>dzud</em>, an extreme winter, killed one in seven of the country&rsquo;s livestock, yet poverty continued to fall, including outside the capital, where nearly one in three people lives in a herding household. We examine what this decline hid, for whom, and through which channels. We use the first nationally representative household panel spanning a major <em>dzud</em> and compare households in severely and less affected districts before and after the winter. In the severely affected districts, consumption ended about 10 percent below what it would otherwise have been. Herders bore a heavy cost, but the damage extended beyond them. Among herders, poverty would have been 17 percentage points lower without the <em>dzud</em>, and their herds were a third smaller after the winter, with evidence pointing mainly to livestock deaths rather than distress sales. Meanwhile, their non-herder neighbors ate less, with caloric intake about 12 percent lower than it would otherwise have been. When a disaster hits a growing economy, it may look as if the shock was absorbed, but look for the hidden cost.</p>
-      </details>
-      <details class="figwrap">
-        <summary>Key figure</summary>
-      <figure class="keyfig">
-        <a href="coldshock_fig.png" target="_blank" rel="noopener" title="Open full size">
-          <img src="coldshock_fig.png" alt="Three-panel chart of poverty rates in 2022 and 2024 in severely and less affected districts, with the estimated path of the severely affected districts without the dzud. For all households, poverty falls from 23 to 18 percent in severely affected districts and from 35 to 19 percent elsewhere, an estimated effect of 9.9 percentage points with controls. For herders, poverty rises from 20 to 24 percent in severely affected districts while it falls from 45 to 29 percent elsewhere, an estimate of 17.4 points. For non-herders, it falls from 25 to 14 percent and from 28 to 11 percent, an estimate of 6.8 points. The herder and non-herder estimates do not differ significantly." loading="lazy">
-        </a>
-        <figcaption><b>The result in one picture:</b> poverty fell less in severely affected districts than elsewhere. Among herders there, it rose.</figcaption>
-      </figure>
       </details>
       <div class="actions">
         <a href="Febriady_PovertyAmidProgress_poster.pdf">Poster (PDF) &rarr;</a>
@@ -365,7 +373,7 @@
 
     <p class="subhead">Work in Progress</p>
     <ul class="tight">
-      <li><em>When Households Lose Income, Can They Protect Their Young Children? Evidence from Indonesia</em> (working title) &mdash; third dissertation chapter, in progress. In May 2020, many Indonesian breadwinners stopped working or earned less while their child was under two, and such losses were largely uninsured. Using the World Bank&rsquo;s COVID-19 phone panel of Indonesian households, on which I worked through all eight rounds, the chapter asks whether these children were developmentally behind three years later, whether parents changed what they bought for their child and the time they spent with them, and whether poorer families bore more of the loss. Lost income and freed time pull in opposite directions, so the answer is not clear in advance. Comparing hit and unhit families within the pandemic isolates the household&rsquo;s own shock rather than the pandemic as a whole.</li>
+      <li><em>When Households Lose Income, Can They Protect Their Young Children? Evidence from Indonesia</em> (working title) &mdash; third dissertation chapter, in progress. In May 2020, many Indonesian breadwinners stopped working or earned less while their child was under two, and such losses were largely uninsured. Using the World Bank&rsquo;s COVID-19 phone panel of Indonesian households, on which I worked through all eight rounds, the chapter asks whether these children were developmentally behind three years later, and whether parents changed what they bought for their child and the time they spent with them.</li>
     </ul>
 
     <p class="subhead">Selected Presentations</p>
@@ -398,6 +406,7 @@
         <span class="lc-title">Indonesia COVID-19 Observatory
           <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         <span class="lc-desc">Round-by-round main findings from the high-frequency survey, to which I contributed the analysis and main-findings presentations.</span>
+        <span class="lc-auth">Authors: Purnamasari, Febriady, et al. (Rounds 1&ndash;5, 2020&ndash;2021); Ali, Febriady and Farid (Round 8, 2023).</span>
       </a>
 
       <a class="linkcard" href="https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099815101042350242" target="_blank" rel="noopener">
@@ -405,6 +414,7 @@
         <span class="lc-title">The Socioeconomic Impact of COVID-19 in Indonesia: One Year into the Pandemic (2021)
           <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         <span class="lc-desc">A synthesis report drawing on the high-frequency monitoring data I managed and analyzed.</span>
+        <span class="lc-auth">Authors: Sari, Purnamasari and Febriady.</span>
       </a>
 
       <a class="linkcard" href="https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099150012022118775" target="_blank" rel="noopener">
@@ -412,6 +422,7 @@
         <span class="lc-title">Welfare Tracking in the Aftermath of Crisis: The Central Sulawesi Disaster Response
           <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         <span class="lc-desc">A hybrid face-to-face and phone panel I helped design and manage, tracking household recovery across five rounds after a major natural disaster.</span>
+        <span class="lc-auth">Authors: Purnamasari, Febriady, et al. (2021).</span>
       </a>
 
     </div>
