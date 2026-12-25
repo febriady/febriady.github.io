@@ -359,18 +359,6 @@
         <summary>Abstract</summary>
         <p>This study examines how childhood poverty shapes the economic returns to education in Indonesia. We estimate these returns among wage workers aged 15&ndash;35, using a control-function approach that exploits conditional heteroskedasticity for identification in the absence of exclusion restrictions. We also present descriptive evidence of lower skill accumulation per year of schooling and more limited access to high-paying jobs among disadvantaged individuals.</p>
       </details>
-      <details class="figwrap">
-        <summary>Key figures</summary>
-      <figure class="keyfig carousel" id="jmpfig">
-        <a id="jmpfig-link" href="jmp_fig1.png" target="_blank" rel="noopener" title="Open full size">
-          <img id="jmpfig-img" src="jmp_fig1.png" alt="Line chart: mean log hourly wage by years of schooling for non-poor and childhood-poor individuals." loading="lazy">
-        </a>
-        <button class="c-btn c-prev" onclick="jmpNav(-1)" aria-label="Previous figure">&#8249;</button>
-        <button class="c-btn c-next" onclick="jmpNav(1)" aria-label="Next figure">&#8250;</button>
-        <div class="dots" id="jmpfig-dots"></div>
-        <figcaption id="jmpfig-cap" aria-live="polite"></figcaption>
-      </figure>
-      </details>
       <div class="actions">
         <a href="Febriady_LongShadow_GLO1731.pdf">Download PDF &rarr;</a>
         <a href="https://www.econstor.eu/bitstream/10419/338969/1/GLO-DP-1731.pdf">EconStor (GLO DP 1731) &rarr;</a>
@@ -509,40 +497,6 @@
 </footer>
 
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
-<script>
-const JMPFIGS = [
-  {src:'jmp_fig1.png',
-   alt:'Line chart: mean log hourly wage by years of schooling for non-poor and childhood-poor individuals. The profiles track each other until about nine years of schooling, then fan out: wages rise steeply with schooling for the non-poor but stay nearly flat for the childhood poor.',
-   cap:'<b>1 / The gap in one picture:</b> mean log hourly wage by years of schooling. Beyond junior secondary school, the wage&ndash;schooling profile climbs steeply for the non-poor but stays nearly flat for those who grew up poor.'},
-  {src:'jmp_fig2_learning.png',
-   alt:'Two-panel chart. Panel A: predicted numeracy rises with years of education for both never-poor and childhood-poor individuals, but the never-poor line is steeper. Panel B: the poor minus non-poor difference in predicted score declines with years of education, turning negative beyond about nine years.',
-   cap:'<b>2 / Mechanism, unequal learning gains:</b> predicted numeracy rises with schooling for both groups, but each year of education adds less for the childhood poor; the gap widens steadily and turns against them beyond about nine years of education.'},
-  {src:'jmp_fig3_jobs.png',
-   alt:'Six-panel chart of labor market outcomes by education level and numeracy tercile. Top row: probability of high-value-added service employment. Bottom row: probability of a top-decile wage. Within every numeracy tercile, both outcomes rise steeply with education for the non-poor but stay much flatter for the childhood poor, with the gap widest at tertiary education.',
-   cap:'<b>3 / Mechanism, weaker labor-market translation:</b> at the same education level and numeracy tercile, the childhood poor are less likely to reach high-value-added service jobs or top-decile wages, with the gap widest at tertiary education. Click any figure to open it full size.'}
-];
-let jmpIdx = 0;
-function jmpShow(i){
-  jmpIdx = (i + JMPFIGS.length) % JMPFIGS.length;
-  const f = JMPFIGS[jmpIdx];
-  const img = document.getElementById('jmpfig-img');
-  img.src = f.src; img.alt = f.alt;
-  document.getElementById('jmpfig-link').href = f.src;
-  document.getElementById('jmpfig-cap').innerHTML = f.cap;
-  document.querySelectorAll('#jmpfig-dots button').forEach((d,k)=>{d.classList.toggle('on', k===jmpIdx); if(k===jmpIdx) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current');});
-}
-function jmpNav(d){ jmpShow(jmpIdx + d); }
-(function(){
-  const dots = document.getElementById('jmpfig-dots');
-  JMPFIGS.forEach((_,k)=>{
-    const b = document.createElement('button');
-    b.setAttribute('aria-label','Show figure '+(k+1));
-    b.onclick = ()=>jmpShow(k);
-    dots.appendChild(b);
-  });
-  jmpShow(0);
-})();
-</script>
 <script data-goatcounter="https://febriady.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
